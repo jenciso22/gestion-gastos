@@ -28,7 +28,8 @@ export default function Dashboard() {
   const now = new Date()
   const currentMonth = now.getMonth() + 1
   const currentYear = now.getFullYear()
-
+  const currentMonthKey = `${currentYear}-${String(currentMonth).padStart(2,'0')}`
+  
   const loadData = useCallback(async (userId: string) => {
     const { data: prof } = await supabase.from('profiles').select('*').eq('id', userId).single()
     if (!prof) { setState('noauth'); return }
@@ -183,8 +184,8 @@ export default function Dashboard() {
   const hasPartner = !!couple?.user_b
 
   const monthExpenses = expenses.filter(e => {
-    const d = new Date(e.expense_date)
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+    const parts = e.expense_date.split('-')
+    const key = `${parts[0]}-${parts[1]}`
     return key === selectedMonth
   })
   const total = monthExpenses.reduce((s, e) => s + e.amount, 0)
@@ -194,17 +195,19 @@ export default function Dashboard() {
   monthExpenses.forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount })
   const sortedCats = Object.entries(cats).sort((a, b) => b[1] - a[1])
   const maxCat = sortedCats[0]?.[1] || 1
-  const availableMonths = [...new Set(expenses.map(e => {
-    const d = new Date(e.expense_date)
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
-  }))].sort().reverse()
+  const availableMonths = [...new Set([
+    currentMonthKey,
+    ...expenses.map(e => {
+      const parts = e.expense_date.split('-')
+      return `${parts[0]}-${parts[1]}`
+    })
+  ])].sort().reverse()
   function monthLabel(key: string) {
     const [y, m] = key.split('-')
     return new Date(parseInt(y), parseInt(m) - 1, 1).toLocaleString('es-MX', { month: 'long', year: 'numeric' })
   }
 
   // Budget helpers
-  const currentMonthKey = `${currentYear}-${String(currentMonth).padStart(2,'0')}`
   const isCurrentMonth = selectedMonth === currentMonthKey
   const getBudget = (cat: string) => budgets.find(b => b.category === cat)?.amount || 0
   const getSpent = (cat: string) => monthExpenses.filter(e => e.category === cat).reduce((s, e) => s + e.amount, 0)
