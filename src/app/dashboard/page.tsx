@@ -86,7 +86,7 @@ export default function Dashboard() {
       user_id: profile.id, couple_id: couple.id, description,
       amount: parsed.amount, category: cat.name, emoji: cat.emoji,
       merchant, paid_by: profile.name,
-      expense_date: new Date().toISOString().split('T')[0],
+      expense_date: (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` })(),
     }).select().single()
     if (error) {
       setResultMsg({ type: 'err', text: 'Error al guardar.' })
