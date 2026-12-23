@@ -1,4 +1,4 @@
-# 💑 Gestión de Gastos
+# moki — tus gastos, en una línea
 
 Tracker de gastos para parejas e individuales. Built with Next.js + Supabase.
 
