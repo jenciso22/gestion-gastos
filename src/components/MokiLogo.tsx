@@ -27,3 +27,15 @@ export default function MokiLogo({ size = 32, color = 'var(--text)', bg = 'var(-
     </span>
   )
 }
+
+/** Ícono de la app: antifaz Salvia sobre Bosque. */
+export function MokiIcon({ size = 40 }: { size?: number }) {
+  return (
+    <span role="img" aria-label="Moki" style={{
+      width: size, height: size, borderRadius: size * 0.23, background: 'var(--text)', flexShrink: 0,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    }}>
+      <MokiMark size={size * 0.74} ink="var(--sage)" bg="var(--text)" />
+    </span>
+  )
+}
