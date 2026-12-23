@@ -1,16 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
-
+/* Moki — tokens de marca (ver canvas "Moki — Marca y UI") */
 :root {
-  --bg: #0e0e0e;
-  --surface: #1a1a1a;
-  --surface2: #242424;
-  --border: #2e2e2e;
-  --text: #f0ede8;
-  --muted: #666;
-  --accent: #c8f065;
-  --green: #4ade80;
-  --blue: #60a5fa;
-  --red: #f87171;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --bg: #FBF5EA;        /* Crema */
+  --surface: #FFFFFF;   /* tarjetas y campos */
+  --surface2: #F2EDE3;  /* superficies hundidas, chips */
+  --border: #E6DFD0;
+  --text: #0B3D2B;      /* Bosque */
+  --muted: #5B6B62;
+  --accent: #0B3D2B;    /* botones principales */
+  --on-accent: #FBF5EA; /* texto sobre botones principales */
+  --sage: #79AE7F;      /* Salvia: solo Moki y detalles */
+  --mint: #C9F2D3;      /* Menta: fondos suaves */
+  --gold: #F2C230;      /* Moneda: único acento cálido */
+  --green: #2E8B57;     /* éxito */
+  --blue: #2F6FB0;
+  --red: #C8472F;       /* Coral: solo alertas */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -18,13 +23,15 @@ html, body { height: 100%; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font);
   max-width: 480px;
   margin: 0 auto;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
-input, button, select { font-family: 'DM Sans', sans-serif; }
-input::placeholder { color: var(--muted); }
+input, button, select, textarea { font-family: var(--font); color: var(--text); }
+input::placeholder { color: var(--muted); opacity: 0.8; }
 select option { background: var(--surface); color: var(--text); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 @keyframes fadeIn { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform: none; } }

@@ -1,4 +1,5 @@
 'use client'
+import MokiLogo from '@/components/MokiLogo'
 import { useEffect, useState, useCallback } from 'react'
 import { supabase } from '@/lib/supabase'
 import { classifyExpense, parseAmount, fmtMXN, CATEGORIES, generateInviteCode } from '@/types'
@@ -242,11 +243,11 @@ export default function Dashboard() {
 
   if (state === 'noauth') return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', padding: '32px' }}>
-      <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '28px', fontWeight: 800, letterSpacing: '-1px', marginBottom: '8px' }}>
-        Gestión de <span style={{ color: 'var(--accent)' }}>Gastos</span>
+      <div style={{ fontFamily: 'var(--font)', fontSize: '28px', fontWeight: 800, letterSpacing: '-1px', marginBottom: '8px' }}>
+        <MokiLogo size={32} />
       </div>
       <div style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '32px' }}>Tu sesión expiró</div>
-      <a href="/auth" style={{ padding: '13px 32px', fontSize: '15px', fontWeight: 700, fontFamily: 'Syne, sans-serif', background: 'var(--accent)', color: '#0e0e0e', borderRadius: '8px', textDecoration: 'none' }}>
+      <a href="/auth" style={{ padding: '13px 32px', fontSize: '15px', fontWeight: 700, fontFamily: 'var(--font)', background: 'var(--accent)', color: 'var(--on-accent)', borderRadius: '8px', textDecoration: 'none' }}>
         Iniciar sesión
       </a>
     </div>
@@ -255,7 +256,7 @@ export default function Dashboard() {
   if (state === 'loading') return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '24px', fontWeight: 800, color: 'var(--accent)', marginBottom: '8px' }}>Gestión de Gastos</div>
+        <div style={{ fontFamily: 'var(--font)', fontSize: '24px', fontWeight: 800, color: 'var(--accent)', marginBottom: '8px' }}><MokiLogo size={28} /></div>
         <div style={{ fontSize: '13px', color: 'var(--muted)' }}>Cargando...</div>
       </div>
     </div>
@@ -310,14 +311,11 @@ export default function Dashboard() {
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <div style={{ padding: '24px 24px 0' }}>
-        <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '4px' }}>Finance Tracker</div>
-        <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '26px', fontWeight: 800, letterSpacing: '-1px' }}>
-          Gestión de <span style={{ color: 'var(--accent)' }}>Gastos</span>
-        </div>
+        <MokiLogo size={28} />
         <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>
           {profile?.name}{hasPartner ? ` & ${partnerName}` : ' · Modo individual'}
         </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11px', background: 'rgba(74,222,128,0.12)', color: 'var(--green)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '20px', padding: '3px 10px', marginTop: '8px' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11px', background: 'rgba(46,139,87,0.12)', color: 'var(--green)', border: '1px solid rgba(46,139,87,0.2)', borderRadius: '20px', padding: '3px 10px', marginTop: '8px' }}>
           <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--green)', animation: 'pulse 2s infinite' }}></div>
           {expenses.length} gastos sincronizados
         </div>
@@ -331,7 +329,7 @@ export default function Dashboard() {
             border: `1px solid ${tab === t ? 'var(--border)' : 'transparent'}`,
             color: tab === t ? 'var(--text)' : 'var(--muted)',
             background: tab === t ? 'var(--surface2)' : 'none',
-            fontFamily: 'DM Sans, sans-serif', whiteSpace: 'nowrap'
+            fontFamily: 'var(--font)', whiteSpace: 'nowrap'
           }}>
             {['+ Agregar', 'Lista', 'Dashboard', 'Presupuesto', 'Config'][i]}
           </button>
@@ -350,7 +348,7 @@ export default function Dashboard() {
               placeholder="ej: 1200 gasolina pemex"
               style={{ flex: 1, padding: '13px 16px', fontSize: '16px', background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none' }} />
             <button onClick={addExpense} disabled={loading}
-              style={{ padding: '13px 18px', fontSize: '14px', fontWeight: 700, fontFamily: 'Syne, sans-serif', background: 'var(--accent)', color: '#0e0e0e', border: 'none', borderRadius: '8px', cursor: 'pointer', opacity: loading ? 0.5 : 1 }}>
+              style={{ padding: '13px 18px', fontSize: '14px', fontWeight: 700, fontFamily: 'var(--font)', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', cursor: 'pointer', opacity: loading ? 0.5 : 1 }}>
               Agregar
             </button>
           </div>
@@ -368,9 +366,9 @@ export default function Dashboard() {
           </div>
           {resultMsg && (
             <div style={{ padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '10px',
-              background: resultMsg.type === 'ok' ? 'rgba(74,222,128,0.12)' : 'rgba(248,113,113,0.12)',
+              background: resultMsg.type === 'ok' ? 'rgba(46,139,87,0.12)' : 'rgba(200,71,47,0.12)',
               color: resultMsg.type === 'ok' ? 'var(--green)' : 'var(--red)',
-              border: `1px solid ${resultMsg.type === 'ok' ? 'rgba(74,222,128,0.2)' : 'rgba(248,113,113,0.2)'}` }}>
+              border: `1px solid ${resultMsg.type === 'ok' ? 'rgba(46,139,87,0.2)' : 'rgba(200,71,47,0.2)'}` }}>
               {resultMsg.text}
             </div>
           )}
@@ -381,7 +379,7 @@ export default function Dashboard() {
                 <div style={{ fontSize: '14px', fontWeight: 500 }}>{e.description}</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{fmtDate(e.expense_date)} · {e.category}{hasPartner ? ` · ${payerName(e)}` : ''}</div>
               </div>
-              <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '15px', fontWeight: 700 }}>{fmtMXN(e.amount)}</div>
+              <div style={{ fontFamily: 'var(--font)', fontSize: '15px', fontWeight: 700 }}>{fmtMXN(e.amount)}</div>
             </div>
           ))}
         </div>
@@ -394,7 +392,7 @@ export default function Dashboard() {
           {monthExpenses.length > 0 && (
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--muted)', marginBottom: '12px', padding: '0 2px' }}>
               <span>{monthExpenses.length} gastos</span>
-              <span>Total: <strong style={{ color: 'var(--text)', fontFamily: 'Syne, sans-serif' }}>{fmtMXN(total)}</strong></span>
+              <span>Total: <strong style={{ color: 'var(--text)', fontFamily: 'var(--font)' }}>{fmtMXN(total)}</strong></span>
             </div>
           )}
           {monthExpenses.length === 0 ? (
@@ -421,7 +419,7 @@ export default function Dashboard() {
                   Cancelar
                 </button>
                 <button onClick={saveEdit} disabled={editSaving}
-                  style={{ flex: 1, padding: '10px', fontSize: '13px', fontWeight: 700, fontFamily: 'Syne, sans-serif', background: 'var(--accent)', color: '#0e0e0e', border: 'none', borderRadius: '8px', cursor: 'pointer', opacity: editSaving ? 0.5 : 1 }}>
+                  style={{ flex: 1, padding: '10px', fontSize: '13px', fontWeight: 700, fontFamily: 'var(--font)', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', cursor: 'pointer', opacity: editSaving ? 0.5 : 1 }}>
                   Guardar
                 </button>
               </div>
@@ -435,23 +433,23 @@ export default function Dashboard() {
               </div>
               <div style={{ textAlign: 'right', flexShrink: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <div>
-                  <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '15px', fontWeight: 700 }}>{fmtMXN(e.amount)}</div>
+                  <div style={{ fontFamily: 'var(--font)', fontSize: '15px', fontWeight: 700 }}>{fmtMXN(e.amount)}</div>
                   {hasPartner && (
                     <div style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '20px', marginTop: '3px', display: 'inline-block',
-                      background: isMine(e) ? 'rgba(96,165,250,0.12)' : 'rgba(74,222,128,0.12)',
+                      background: isMine(e) ? 'rgba(47,111,176,0.12)' : 'rgba(46,139,87,0.12)',
                       color: isMine(e) ? 'var(--blue)' : 'var(--green)' }}>
                       {payerName(e)}
                     </div>
                   )}
                 </div>
                 <button onClick={() => startEdit(e)} aria-label={`Editar ${e.description}`}
-                  style={{ ...iconBtnStyle, background: 'rgba(96,165,250,0.1)', color: 'var(--blue)' }}>
+                  style={{ ...iconBtnStyle, background: 'rgba(47,111,176,0.1)', color: 'var(--blue)' }}>
                   ✎
                 </button>
                 <button onClick={() => {
                   if (confirm(`¿Borrar "${e.description}"?`)) deleteExpense(e.id)
                 }} aria-label={`Borrar ${e.description}`}
-                  style={{ ...iconBtnStyle, background: 'rgba(248,113,113,0.1)', color: 'var(--red)' }}>
+                  style={{ ...iconBtnStyle, background: 'rgba(200,71,47,0.1)', color: 'var(--red)' }}>
                   ✕
                 </button>
               </div>
@@ -476,18 +474,18 @@ export default function Dashboard() {
             <>
               <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '12px', padding: '20px', marginBottom: '12px', textAlign: 'center' }}>
                 <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '6px' }}>Total — {monthLabel(selectedMonth)}</div>
-                <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '40px', fontWeight: 800, letterSpacing: '-2px', color: 'var(--accent)' }}>{fmtMXN(total)}</div>
+                <div style={{ fontFamily: 'var(--font)', fontSize: '40px', fontWeight: 800, letterSpacing: '-2px', color: 'var(--accent)' }}>{fmtMXN(total)}</div>
                 <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>{monthExpenses.length} transacciones</div>
               </div>
               {hasPartner && <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
                 <div style={{ flex: 1, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '14px' }}>
                   <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--blue)', marginBottom: '6px', textTransform: 'uppercase' }}>👤 {profile?.name}</div>
-                  <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', fontWeight: 700 }}>{fmtMXN(myTotal)}</div>
+                  <div style={{ fontFamily: 'var(--font)', fontSize: '20px', fontWeight: 700 }}>{fmtMXN(myTotal)}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '3px' }}>{total > 0 ? Math.round(myTotal / total * 100) : 0}%</div>
                 </div>
                 <div style={{ flex: 1, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '14px' }}>
                   <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--green)', marginBottom: '6px', textTransform: 'uppercase' }}>👤 {partnerName}</div>
-                  <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', fontWeight: 700 }}>{fmtMXN(partnerTotal)}</div>
+                  <div style={{ fontFamily: 'var(--font)', fontSize: '20px', fontWeight: 700 }}>{fmtMXN(partnerTotal)}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '3px' }}>{total > 0 ? Math.round(partnerTotal / total * 100) : 0}%</div>
                 </div>
               </div>}
@@ -500,7 +498,7 @@ export default function Dashboard() {
                   <div key={cat} style={{ marginBottom: '10px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <span style={{ fontSize: '13px' }}>{cat}</span>
-                      <span style={{ fontFamily: 'Syne, sans-serif', fontSize: '13px', fontWeight: 600, color: over ? 'var(--red)' : 'var(--text)' }}>
+                      <span style={{ fontFamily: 'var(--font)', fontSize: '13px', fontWeight: 600, color: over ? 'var(--red)' : 'var(--text)' }}>
                         {fmtMXN(val)}{budget > 0 ? ` / ${fmtMXN(budget)}` : ''}
                       </span>
                     </div>
@@ -529,7 +527,7 @@ export default function Dashboard() {
             const budgetAmt = Number(val) || 0
             const over = budgetAmt > 0 && spent > budgetAmt
             return (
-              <div key={cat.name} style={{ background: 'var(--surface)', border: `1px solid ${over ? 'rgba(248,113,113,0.3)' : 'var(--border)'}`, borderRadius: '12px', padding: '12px 14px', marginBottom: '8px' }}>
+              <div key={cat.name} style={{ background: 'var(--surface)', border: `1px solid ${over ? 'rgba(200,71,47,0.3)' : 'var(--border)'}`, borderRadius: '12px', padding: '12px 14px', marginBottom: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span style={{ fontSize: '20px' }}>{cat.emoji}</span>
                   <div style={{ flex: 1 }}>
@@ -543,14 +541,14 @@ export default function Dashboard() {
                     type="number" placeholder="Sin límite"
                     value={val}
                     onChange={e => setBudgetEdit(prev => ({ ...prev, [cat.name]: e.target.value }))}
-                    style={{ width: '100px', padding: '8px 10px', fontSize: '14px', fontFamily: 'Syne, sans-serif', background: 'var(--surface2)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none', textAlign: 'right' }}
+                    style={{ width: '100px', padding: '8px 10px', fontSize: '14px', fontFamily: 'var(--font)', background: 'var(--surface2)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none', textAlign: 'right' }}
                   />
                 </div>
               </div>
             )
           })}
           <button onClick={saveBudgets}
-            style={{ width: '100%', marginTop: '8px', padding: '13px', fontSize: '15px', fontWeight: 700, fontFamily: 'Syne, sans-serif', background: 'var(--accent)', color: '#0e0e0e', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
+            style={{ width: '100%', marginTop: '8px', padding: '13px', fontSize: '15px', fontWeight: 700, fontFamily: 'var(--font)', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
             Guardar presupuestos
           </button>
           {budgetMsg && <div style={{ textAlign: 'center', fontSize: '13px', color: budgetMsg.type === 'ok' ? 'var(--green)' : 'var(--red)', marginTop: '10px' }}>{budgetMsg.text}</div>}
@@ -576,15 +574,15 @@ export default function Dashboard() {
               <>
                 <div style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '12px' }}>Aún no tienes pareja vinculada.</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '6px' }}>Tu código de invitación:</div>
-                <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '24px', fontWeight: 800, letterSpacing: '4px', color: 'var(--accent)', marginBottom: '14px' }}>{inviteCode}</div>
+                <div style={{ fontFamily: 'var(--font)', fontSize: '24px', fontWeight: 800, letterSpacing: '4px', color: 'var(--accent)', marginBottom: '14px' }}>{inviteCode}</div>
                 <div style={{ height: '1px', background: 'var(--border)', margin: '12px 0' }}></div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '6px' }}>¿Tienes un código? Únetelo:</div>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <input value={joiningCode} onChange={e => setJoiningCode(e.target.value.toUpperCase())}
                     placeholder="ABC123" maxLength={6}
-                    style={{ flex: 1, padding: '10px 13px', fontSize: '16px', letterSpacing: '3px', fontFamily: 'Syne, sans-serif', background: 'var(--surface2)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none' }} />
+                    style={{ flex: 1, padding: '10px 13px', fontSize: '16px', letterSpacing: '3px', fontFamily: 'var(--font)', background: 'var(--surface2)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none' }} />
                   <button onClick={joinCouple}
-                    style={{ padding: '10px 16px', fontSize: '13px', fontWeight: 600, background: 'var(--accent)', color: '#0e0e0e', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
+                    style={{ padding: '10px 16px', fontSize: '13px', fontWeight: 600, background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
                     Unirme
                   </button>
                 </div>
@@ -593,7 +591,7 @@ export default function Dashboard() {
             )}
           </div>
           <button onClick={signOut}
-            style={{ padding: '12px', fontSize: '14px', fontWeight: 600, fontFamily: 'Syne, sans-serif', background: 'rgba(248,113,113,0.1)', color: 'var(--red)', border: '1px solid rgba(248,113,113,0.2)', borderRadius: '8px', cursor: 'pointer' }}>
+            style={{ padding: '12px', fontSize: '14px', fontWeight: 600, fontFamily: 'var(--font)', background: 'rgba(200,71,47,0.1)', color: 'var(--red)', border: '1px solid rgba(200,71,47,0.2)', borderRadius: '8px', cursor: 'pointer' }}>
             Cerrar sesión
           </button>
         </div>

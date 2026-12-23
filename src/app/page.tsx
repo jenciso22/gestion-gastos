@@ -13,7 +13,7 @@ export default function Home() {
   }, [router])
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
-      <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', fontWeight: 700, color: 'var(--accent)' }}>...</div>
+      <div style={{ fontFamily: 'var(--font)', fontSize: '20px', fontWeight: 700, color: 'var(--accent)' }}>...</div>
     </div>
   )
 }

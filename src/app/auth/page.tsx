@@ -1,4 +1,5 @@
 'use client'
+import MokiLogo from '@/components/MokiLogo'
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
@@ -41,10 +42,7 @@ export default function AuthPage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 24px', background: 'var(--bg)' }}>
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '10px' }}>Finance Tracker</div>
-        <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '32px', fontWeight: 800, letterSpacing: '-1px', lineHeight: 1.1 }}>
-          Gestión de<br /><span style={{ color: 'var(--accent)' }}>Gastos</span>
-        </div>
+        <MokiLogo size={40} />
         <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px' }}>
           {mode === 'login' ? 'Bienvenido de vuelta' : 'Crea tu cuenta gratis'}
         </div>
@@ -85,7 +83,7 @@ const inputStyle: React.CSSProperties = {
 }
 const btnStyle: React.CSSProperties = {
   padding: '13px', fontSize: '15px', fontWeight: 700,
-  fontFamily: 'Syne, sans-serif',
-  background: 'var(--accent)', color: '#0e0e0e',
+  fontFamily: 'var(--font)',
+  background: 'var(--accent)', color: 'var(--on-accent)',
   border: 'none', borderRadius: '8px', cursor: 'pointer', marginTop: '4px'
 }
