@@ -55,3 +55,25 @@ select option { background: var(--surface); color: var(--text); }
 .moki-btn:disabled { opacity: 0.6; cursor: default; }
 .moki-link { color: var(--text); font-weight: 700; text-decoration: none; background: none; border: none; cursor: pointer; font-size: inherit; font-family: inherit; padding: 0; }
 .moki-link:hover { color: #145C42; text-decoration: underline; }
+
+.moki-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.moki-h1 { font-weight: 800; font-size: 26px; letter-spacing: -1px; line-height: 1.15; }
+.moki-section-title { font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #6B7A71; }
+.moki-row { transition: background 0.12s; cursor: pointer; }
+.moki-row:hover { background: #F7F2E8; }
+.moki-chip {
+  height: 36px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: none;
+  color: var(--muted); font-size: 13px; font-family: var(--font); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+}
+.moki-chip[aria-pressed="true"] { background: var(--surface); color: var(--text); border-color: var(--text); font-weight: 600; }
+.moki-icon-btn {
+  width: 44px; height: 44px; border: none; background: none; color: var(--text); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.moki-icon-btn:disabled { color: #C9C2B4; cursor: default; }
+.moki-icon-btn:not(:disabled):hover { background: var(--surface2); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
