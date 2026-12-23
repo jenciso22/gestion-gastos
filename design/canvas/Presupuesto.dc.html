@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presupuesto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3D2B;text-decoration:none}
+input::placeholder{color:#8A958E}
+input:focus{border-color:#0B3D2B !important;outline:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF5EA; color: #0B3D2B; font-family: Plus Jakarta Sans, sans-serif; position: relative; overflow: hidden">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Plus Jakarta Sans, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -1px">Presupuesto</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #5B6B62">Límites por categoría para diciembre</p>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E6DFD0; border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 16px">
+      <svg role="img" aria-label="70% del presupuesto usado" width="64" height="64" viewBox="0 0 64 64" style="flex-shrink: 0">
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#E6DFD0" stroke-width="7"></circle>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#0B3D2B" stroke-width="7" stroke-linecap="round" stroke-dasharray="118.8 169.6" transform="rotate(-90 32 32)"></circle>
+        <text x="32" y="37" text-anchor="middle" fill="#0B3D2B" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="15">70%</text>
+      </svg>
+      <div style="flex: 1">
+        <div style="font-size: 13px; color: #5B6B62">Llevas</div>
+        <div style="font-family: Plus Jakarta Sans, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -1px">$8,450 <span style="font-size: 15px; font-weight: 600; color: #5B6B62; letter-spacing: 0">de $12,000</span></div>
+        <div style="font-size: 13px; color: #C8472F; margin-top: 2px">1 categoría excedida</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div style="background: #FFFFFF; border: {{r.border}}; border-radius: 12px; padding: 12px 12px 12px 14px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="width: 38px; height: 38px; border-radius: 8px; background: #F2EDE3; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B3D2B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg>
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <label for="{{r.id}}" style="display: block; font-size: 15px; font-weight: 500">{{r.name}}</label>
+              <div style="font-size: 13px; color: {{r.subColor}}">{{r.sub}}</div>
+            </div>
+            <div style="position: relative">
+              <span style="position: absolute; left: 10px; top: 12px; font-size: 15px; color: #6B7A71">$</span>
+              <input id="{{r.id}}" inputmode="numeric" placeholder="Sin límite" value="{{r.value}}" style="width: 108px; height: 44px; box-sizing: border-box; padding: 0 10px 0 22px; text-align: right; font-size: 15px; font-family: Plus Jakarta Sans, sans-serif; font-weight: 600; background: #FBF5EA; color: #0B3D2B; border: 1px solid #E6DFD0; border-radius: 10px">
+            </div>
+          </div>
+          <sc-if value="{{r.hasBar}}" hint-placeholder-val="{{true}}">
+            <div style="height: 5px; border-radius: 3px; background: #EDE6D8; margin-top: 10px; overflow: hidden">
+              <div style="width: {{r.pct}}; height: 100%; border-radius: 3px; background: {{r.color}}"></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 98px">
+    <button type="button" style="width: 100%; height: 54px; border: none; border-radius: 10px; background: #0B3D2B; color: #FBF5EA; font-family: Plus Jakarta Sans, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Guardar presupuestos</button>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 12px 24px; background: rgba(251,245,234,0.96); border-top: 1px solid #E6DFD0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+    <a href="Lista.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Lista</a>
+    <a href="Resumen.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"></path></svg>Resumen</a>
+    <a href="Agregar.dc.html" aria-label="Agregar" style="justify-self: center; width: 52px; height: 52px; border-radius: 12px; background: #0B3D2B; color: #FBF5EA; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Presupuesto.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #0B3D2B">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="0.6"></circle></svg>Presupuesto</a>
+    <a href="Ajustes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Ajustes</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const money = (n) => '$' + n.toLocaleString('es-MX');
+    const data = [
+      { name: 'Supermercado', spent: 2900, budget: 3500, icon: 'M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6M9 20h.01M17 20h.01' },
+      { name: 'Transporte', spent: 2150, budget: 2000, icon: 'M5 17h14M6 17l1.6-5.5h8.8L18 17M5 17v2.5M19 17v2.5M8.5 14h.01M15.5 14h.01M8 11.5 9.5 7h5l1.5 4.5' },
+      { name: 'Comida fuera', spent: 1640, budget: 2500, icon: 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9' },
+      { name: 'Entretenimiento', spent: 0, budget: 4000, icon: 'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4' },
+      { name: 'Servicios', spent: 1110, budget: 0, icon: 'M13 2 4 14h7l-1 8 9-12h-7z' },
+    ];
+    return {
+      rows: data.map((d, i) => {
+        const over = d.budget > 0 && d.spent > d.budget;
+        return {
+          ...d, id: 'b' + i,
+          value: d.budget ? d.budget.toLocaleString('es-MX') : '',
+          hasBar: d.budget > 0,
+          pct: (d.budget ? Math.min(100, d.spent / d.budget * 100) : 0) + '%',
+          color: over ? '#C8472F' : '#0B3D2B',
+          border: over ? '1px solid rgba(200,71,47,0.45)' : '1px solid #E6DFD0',
+          sub: over ? 'Te pasaste por ' + money(d.spent - d.budget) : (d.budget ? money(d.spent) + ' gastado' : money(d.spent) + ' · sin límite'),
+          subColor: over ? '#C8472F' : '#5B6B62',
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

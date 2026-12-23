@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Resumen del mes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3D2B;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF5EA; color: #0B3D2B; font-family: Plus Jakarta Sans, sans-serif; position: relative; overflow: hidden">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-family: Plus Jakarta Sans, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -1px">Resumen</h1>
+      <button type="button" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #E6DFD0; background: #FFFFFF; color: #0B3D2B; font-size: 14px; font-family: Plus Jakarta Sans, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer">
+        Diciembre
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E6DFD0; border-radius: 14px; padding: 18px">
+      <div style="font-size: 13px; color: #5B6B62">Gastado en diciembre</div>
+      <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 4px">
+        <span style="font-family: Plus Jakarta Sans, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -2px; color: #0B3D2B">$8,450</span>
+        <span style="font-size: 13px; color: #5B6B62">23 gastos</span>
+      </div>
+      <div style="display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; color: #3E4F46">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+        12% menos que noviembre
+      </div>
+      <div role="img" aria-label="Gasto por semana: semana 1 $2,100, semana 2 $2,850, semana 3 $1,960, semana 4 $1,540" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; height: 96px; margin-top: 18px">
+        <sc-for list="{{weeks}}" as="w" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end">
+            <span style="font-size: 11px; color: #5B6B62">{{w.label}}</span>
+            <div style="width: 100%; height: {{w.h}}; border-radius: 6px; background: {{w.color}}"></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 6px; font-size: 11px; color: #6B7A71; text-align: center">
+        <span>Sem 1</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span>
+      </div>
+    </div>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Por categoría</h2>
+        <a href="Presupuesto.dc.html" style="font-size: 13px; color: #0B3D2B">Presupuestos</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3E4F46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg>
+              <span style="flex: 1; font-size: 14px">{{c.name}}</span>
+              <span style="font-size: 12px; color: {{c.noteColor}}">{{c.note}}</span>
+              <span style="font-family: Plus Jakarta Sans, sans-serif; font-weight: 700; font-size: 14px; min-width: 64px; text-align: right">{{c.amount}}</span>
+            </div>
+            <div style="height: 6px; border-radius: 3px; background: #EDE6D8; margin-top: 7px; overflow: hidden">
+              <div style="width: {{c.pct}}; height: 100%; border-radius: 3px; background: {{c.color}}"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 12px 24px; background: rgba(251,245,234,0.96); border-top: 1px solid #E6DFD0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+    <a href="Lista.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Lista</a>
+    <a href="Resumen.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #0B3D2B">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"></path></svg>Resumen</a>
+    <a href="Agregar.dc.html" aria-label="Agregar" style="justify-self: center; width: 52px; height: 52px; border-radius: 12px; background: #0B3D2B; color: #FBF5EA; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Presupuesto.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="0.6"></circle></svg>Presupuesto</a>
+    <a href="Ajustes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Ajustes</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const weeks = [2100, 2850, 1960, 1540];
+    const max = Math.max(...weeks);
+    const money = (n) => '$' + n.toLocaleString('es-MX');
+    const cats = [
+      { name: 'Supermercado', amount: 2900, budget: 3500, icon: 'M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6M9 20h.01M17 20h.01' },
+      { name: 'Transporte', amount: 2150, budget: 2000, icon: 'M5 17h14M6 17l1.6-5.5h8.8L18 17M5 17v2.5M19 17v2.5M8.5 14h.01M15.5 14h.01M8 11.5 9.5 7h5l1.5 4.5' },
+      { name: 'Comida fuera', amount: 1640, budget: 2500, icon: 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9' },
+      { name: 'Servicios', amount: 1110, budget: 0, icon: 'M13 2 4 14h7l-1 8 9-12h-7z' },
+      { name: 'Salud', amount: 650, budget: 0, icon: 'M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7' },
+    ];
+    const top = cats[0].amount;
+    return {
+      weeks: weeks.map((v, i) => ({ label: money(v), h: Math.round(v / max * 70) + 'px', color: i === 3 ? '#0B3D2B' : '#DCD5C6' })),
+      cats: cats.map((c) => {
+        const over = c.budget > 0 && c.amount > c.budget;
+        const pct = c.budget > 0 ? Math.min(100, c.amount / c.budget * 100) : c.amount / top * 100;
+        return {
+          ...c, amount: money(c.amount), pct: pct + '%',
+          color: over ? '#C8472F' : '#0B3D2B',
+          note: over ? '+' + money(c.amount - c.budget) : (c.budget > 0 ? 'de ' + money(c.budget) : ''),
+          noteColor: over ? '#C8472F' : '#6B7A71',
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

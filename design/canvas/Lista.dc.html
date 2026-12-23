@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista del mes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3D2B;text-decoration:none}
+.row:hover{background:#F4EEE2}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF5EA; color: #0B3D2B; font-family: Plus Jakarta Sans, sans-serif; position: relative; overflow: hidden">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: Plus Jakarta Sans, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -1px">Gastos</h1>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid #E6DFD0; border-radius: 10px; padding: 2px">
+      <button type="button" aria-label="Mes anterior" style="width: 44px; height: 44px; border: none; background: none; color: #0B3D2B; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <span style="font-size: 15px; font-weight: 600">Diciembre 2026</span>
+      <button type="button" aria-label="Mes siguiente" disabled style="width: 44px; height: 44px; border: none; background: none; color: #C9C2B4; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px">
+      <span style="font-size: 14px; color: #5B6B62">23 gastos</span>
+      <span style="font-size: 14px; color: #5B6B62">Total <span style="font-family: Plus Jakarta Sans, sans-serif; font-weight: 700; font-size: 17px; color: #0B3D2B">$8,450</span></span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <section>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #6B7A71; padding: 0 2px 6px">
+            <span>{{g.day}}</span><span>{{g.total}}</span>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E6DFD0; border-radius: 12px; overflow: hidden">
+            <sc-for list="{{g.items}}" as="e" hint-placeholder-count="2">
+              <a class="row" href="Editar.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: {{e.border}}">
+                <div style="width: 38px; height: 38px; border-radius: 8px; background: #F2EDE3; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B3D2B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{e.icon}}"></path></svg>
+                </div>
+                <div style="flex: 1; min-width: 0">
+                  <div style="font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.desc}}</div>
+                  <div style="font-size: 13px; color: #5B6B62">{{e.cat}}</div>
+                </div>
+                <div style="font-family: Plus Jakarta Sans, sans-serif; font-weight: 700; font-size: 15px">{{e.amount}}</div>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+              </a>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 12px 24px; background: rgba(251,245,234,0.96); border-top: 1px solid #E6DFD0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+    <a href="Lista.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #0B3D2B">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Lista</a>
+    <a href="Resumen.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"></path></svg>Resumen</a>
+    <a href="Agregar.dc.html" aria-label="Agregar" style="justify-self: center; width: 52px; height: 52px; border-radius: 12px; background: #0B3D2B; color: #FBF5EA; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Presupuesto.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="0.6"></circle></svg>Presupuesto</a>
+    <a href="Ajustes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B7A71">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Ajustes</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      car: 'M5 17h14M6 17l1.6-5.5h8.8L18 17M5 17v2.5M19 17v2.5M8.5 14h.01M15.5 14h.01M8 11.5 9.5 7h5l1.5 4.5',
+      food: 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9',
+      cart: 'M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6M9 20h.01M17 20h.01',
+      subs: 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
+      bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+      pill: 'M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7',
+    };
+    const mk = (items) => items.map((e, i) => ({ ...e, border: i === 0 ? 'none' : '1px solid #EFE9DC' }));
+    return {
+      groups: [
+        { day: 'Hoy · mié 23', total: '$1,440', items: mk([
+          { icon: I.car, desc: 'Gasolina Pemex', cat: 'Transporte', amount: '$1,200' },
+          { icon: I.food, desc: 'Tacos El Güero', cat: 'Comida fuera', amount: '$240' },
+        ]) },
+        { day: 'Ayer · mar 22', total: '$1,149', items: mk([
+          { icon: I.cart, desc: 'Mercado Walmart', cat: 'Supermercado', amount: '$800' },
+          { icon: I.subs, desc: 'Spotify', cat: 'Suscripciones', amount: '$129' },
+          { icon: I.pill, desc: 'Farmacia Guadalajara', cat: 'Salud', amount: '$220' },
+        ]) },
+        { day: 'Sáb 20 dic', total: '$650', items: mk([
+          { icon: I.bolt, desc: 'Luz CFE', cat: 'Servicios', amount: '$650' },
+        ]) },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

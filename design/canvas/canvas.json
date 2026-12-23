@@ -1,0 +1,195 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Agregar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "4 · Agregar (inicio)",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "Ajustes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 · Ajustes",
+      "w": 390,
+      "x": 2350,
+      "y": 1264
+    },
+    "Editar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 · Editar gasto",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "Lista.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "5 · Lista del mes",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "Login.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "2 · Iniciar sesión",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "1 · Bienvenida",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Marca-Aplicaciones.dc.html": {
+      "h": 900,
+      "page": "marca",
+      "title": "7 · Aplicaciones",
+      "w": 2480,
+      "x": 0,
+      "y": 2600
+    },
+    "Marca-Color.dc.html": {
+      "h": 760,
+      "page": "marca",
+      "title": "4 · Color",
+      "w": 1200,
+      "x": 1280,
+      "y": 840
+    },
+    "Marca-Logo.dc.html": {
+      "h": 720,
+      "page": "marca",
+      "title": "2 · Logo",
+      "w": 1200,
+      "x": 1280,
+      "y": 0
+    },
+    "Marca-Mascota.dc.html": {
+      "h": 760,
+      "page": "marca",
+      "title": "3 · Mascota",
+      "w": 1200,
+      "x": 0,
+      "y": 840
+    },
+    "Marca-Portada.dc.html": {
+      "h": 720,
+      "page": "marca",
+      "title": "1 · Portada",
+      "w": 1200,
+      "x": 0,
+      "y": 0
+    },
+    "Marca-Tipografia.dc.html": {
+      "h": 760,
+      "page": "marca",
+      "title": "5 · Tipografía",
+      "w": 1200,
+      "x": 0,
+      "y": 1720
+    },
+    "Marca-Voz.dc.html": {
+      "h": 760,
+      "page": "marca",
+      "title": "6 · Voz y tono",
+      "w": 1200,
+      "x": 1280,
+      "y": 1720
+    },
+    "Presupuesto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "8 · Presupuesto",
+      "w": 390,
+      "x": 1880,
+      "y": 1264
+    },
+    "Registro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "3 · Crear cuenta",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Resumen.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 · Resumen",
+      "w": 390,
+      "x": 1410,
+      "y": 1264
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-23T18:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "m1": {
+      "kind": "title1",
+      "maxW": 2480,
+      "page": "marca",
+      "text": "Moki — Guía de marca",
+      "x": 0,
+      "y": -300
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Acceso",
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "App",
+      "x": 0,
+      "y": 964
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Login.dc.html",
+    "Registro.dc.html",
+    "Agregar.dc.html",
+    "Lista.dc.html",
+    "Editar.dc.html",
+    "Resumen.dc.html",
+    "Presupuesto.dc.html",
+    "Ajustes.dc.html",
+    "Marca-Portada.dc.html",
+    "Marca-Logo.dc.html",
+    "Marca-Mascota.dc.html",
+    "Marca-Color.dc.html",
+    "Marca-Tipografia.dc.html",
+    "Marca-Voz.dc.html",
+    "Marca-Aplicaciones.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "ui",
+      "name": "UI"
+    },
+    {
+      "id": "marca",
+      "name": "Marca"
+    }
+  ],
+  "title": "Moki — Marca y UI"
+}
