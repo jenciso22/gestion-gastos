@@ -15,11 +15,16 @@ const BENEFITS = [
   { d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', text: 'Ve cuánto te queda de cada presupuesto.' },
 ]
 
+// Se lee al cargar, antes de que Supabase limpie el #hash de la URL
+const ARRIVED_FROM_RECOVERY = typeof window !== 'undefined' && /type=recovery/.test(window.location.hash)
+
 export default function Welcome() {
   const router = useRouter()
   const [checking, setChecking] = useState(true)
 
   useEffect(() => {
+    // Enlace de «¿Olvidaste tu contraseña?» que cayó en la página principal
+    if (ARRIVED_FROM_RECOVERY) { router.replace('/auth/reset'); return }
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) router.replace('/dashboard')
       else setChecking(false)

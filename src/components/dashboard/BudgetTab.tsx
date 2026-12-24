@@ -1,6 +1,6 @@
 import { fmtMXN } from '@/types'
 import { CategoryIcon } from '@/components/icons'
-import { monthLabel, currentMonthKey } from '@/lib/dates'
+import { monthLabel, currentMonthKey, shiftMonth } from '@/lib/dates'
 
 type Props = {
   categories: string[]
@@ -11,6 +11,8 @@ type Props = {
   onSave: () => void
   saving: boolean
   msg: { type: 'ok' | 'err'; text: string } | null
+  /** Se copiaron solos del mes anterior al empezar el mes */
+  copied: boolean
 }
 
 function Ring({ pct, over }: { pct: number; over: boolean }) {
@@ -25,7 +27,7 @@ function Ring({ pct, over }: { pct: number; over: boolean }) {
   )
 }
 
-export default function BudgetTab({ categories, getBudget, getSpent, edits, setEdit, onSave, saving, msg }: Props) {
+export default function BudgetTab({ categories, getBudget, getSpent, edits, setEdit, onSave, saving, msg, copied }: Props) {
   const valueOf = (cat: string) => edits[cat] ?? (getBudget(cat) > 0 ? String(getBudget(cat)) : '')
   const limitOf = (cat: string) => Number(valueOf(cat)) || 0
   const totalBudget = categories.reduce((s, c) => s + limitOf(c), 0)
@@ -42,6 +44,12 @@ export default function BudgetTab({ categories, getBudget, getSpent, edits, setE
         <h1 className="moki-h1">Presupuesto</h1>
         <p style={{ marginTop: 4, fontSize: 14, color: 'var(--muted)' }}>Límites por categoría para {monthLabel(currentMonthKey(), false).toLowerCase()}</p>
       </div>
+
+      {copied && (
+        <div role="status" style={{ fontSize: 14, lineHeight: 1.45, color: '#3E4F46', background: 'var(--surface)', border: '1px dashed #D8D0BF', borderRadius: 10, padding: '10px 14px' }}>
+          Copié tus límites de {monthLabel(shiftMonth(currentMonthKey(), -1), false).toLowerCase()}. Cámbialos si este mes es distinto.
+        </div>
+      )}
 
       <section className="moki-card" style={{ padding: '16px 18px', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 16 }}>
         {totalBudget > 0 ? (

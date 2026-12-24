@@ -33,6 +33,9 @@ function sortIncomes(list: Income[]) {
 
 const capitalize = (text: string) => text.trim().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
 const CLOSE_KEY = 'moki-cierre-visto'
+const BUDGET_COPY_KEY = 'moki-presupuesto-copiado'
+const readFlag = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
+const writeFlag = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* modo privado */ } }
 
 export default function Dashboard() {
   const router = useRouter()
@@ -64,6 +67,7 @@ export default function Dashboard() {
   const [mode, setMode] = useState<AddMode>('expense')
   const [showRecurring, setShowRecurring] = useState(false)
   const [busyRecurring, setBusyRecurring] = useState<string | null>(null)
+  const [budgetsCopied, setBudgetsCopied] = useState(false)
   const [closeSeen, setCloseSeen] = useState<string | null>('?')   // '?' = aún no se lee localStorage
 
   const now = new Date()
@@ -111,8 +115,21 @@ export default function Dashboard() {
         supabase.from('category_rules').select('*').eq('user_id', userId).order('created_at', { ascending: false }),
       ])
       setExpenses(num(exp.data))
-      setBudgets(num(bud.data))
-      setPrevBudgets(num(prevBud.data))
+      let monthBudgets = num(bud.data)
+      const lastBudgets = num(prevBud.data)
+      // Mes nuevo sin presupuestos: se copian los del mes anterior (una vez por mes)
+      if (!bud.error && !monthBudgets.length && lastBudgets.length && readFlag(BUDGET_COPY_KEY) !== currentMonthKey()) {
+        const { data: copied } = await supabase.from('budgets').upsert(
+          lastBudgets.map(b => ({ couple_id: coupleData.id, user_id: userId, category: b.category, amount: b.amount, month: currentMonth, year: currentYear })),
+          { onConflict: 'couple_id,category,month,year' }).select()
+        if (copied?.length) {
+          monthBudgets = num(copied)
+          writeFlag(BUDGET_COPY_KEY, currentMonthKey())
+          setBudgetsCopied(true)
+        }
+      }
+      setBudgets(monthBudgets)
+      setPrevBudgets(lastBudgets)
       setIncomes(sortIncomes(num(inc.data)))
       setRecurring(num(rec.data))
       setRules(rul.data || [])
@@ -122,14 +139,16 @@ export default function Dashboard() {
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT' || (!session && event === 'INITIAL_SESSION')) {
+      if (event === 'PASSWORD_RECOVERY') {
+        router.replace('/auth/reset')
+      } else if (event === 'SIGNED_OUT' || (!session && event === 'INITIAL_SESSION')) {
         setState('noauth')
       } else if (session?.user) {
         loadData(session.user.id)
       }
     })
     return () => subscription.unsubscribe()
-  }, [loadData])
+  }, [loadData, router])
 
   useEffect(() => {
     try { setCloseSeen(localStorage.getItem(CLOSE_KEY)) } catch { setCloseSeen(null) }
@@ -333,20 +352,20 @@ export default function Dashboard() {
     return !error
   }
 
-  async function payRecurring(r: Recurring) {
-    if (!profile || !couple || busyRecurring) return
+  async function payRecurring(r: Recurring, amount: number = r.amount) {
+    if (!profile || !couple || busyRecurring || !(amount > 0)) return
     setBusyRecurring(r.id)
     const date = dueDateThisMonth(r)
     let ok = false
     if (r.kind === 'income') {
       const { data } = await supabase.from('incomes').insert({
-        couple_id: couple.id, user_id: profile.id, description: r.description, amount: r.amount, income_date: date,
+        couple_id: couple.id, user_id: profile.id, description: r.description, amount, income_date: date,
       }).select().single()
       if (data) { setIncomes(prev => sortIncomes([{ ...data, amount: Number(data.amount) }, ...prev])); ok = true }
     } else {
       const category = r.category || 'Otros'
       const { data } = await supabase.from('expenses').insert({
-        user_id: profile.id, couple_id: couple.id, description: r.description, amount: r.amount,
+        user_id: profile.id, couple_id: couple.id, description: r.description, amount,
         category, emoji: categoryEmoji(category), merchant: '', paid_by: profile.name, expense_date: date,
       }).select().single()
       if (data) { setExpenses(prev => sortExpenses([data, ...prev])); ok = true }
@@ -354,7 +373,7 @@ export default function Dashboard() {
     if (ok) ok = await markRecurringDone(r)
     setBusyRecurring(null)
     showResult(ok
-      ? { type: 'ok', text: `${r.kind === 'income' ? '+' : ''}${fmtMXN(r.amount)} · ${r.description} registrado` }
+      ? { type: 'ok', text: `${r.kind === 'income' ? '+' : ''}${fmtMXN(amount)} · ${r.description} registrado` }
       : { type: 'err', text: 'No se pudo registrar. Intenta de nuevo.' })
   }
 
@@ -481,7 +500,7 @@ export default function Dashboard() {
         {tab === 'budget' && (
           <BudgetTab categories={CATEGORIES.map(c => c.name)} getBudget={getBudget} getSpent={getSpent}
             edits={budgetEdit} setEdit={(cat, val) => setBudgetEdit(prev => ({ ...prev, [cat]: val }))}
-            onSave={saveBudgets} saving={budgetSaving} msg={budgetMsg} />
+            onSave={saveBudgets} saving={budgetSaving} msg={budgetMsg} copied={budgetsCopied} />
         )}
         {tab === 'settings' && (
           <SettingsTab name={profile?.name || ''} email={profile?.email || ''}

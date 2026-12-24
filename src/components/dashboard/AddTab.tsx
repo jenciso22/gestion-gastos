@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import type { Expense, Recurring } from '@/types'
 import { fmtMXN } from '@/types'
 import { Icon, ICONS, CategoryIcon } from '@/components/icons'
@@ -30,7 +30,7 @@ type Props = {
   /** El siguiente pago fijo del mes, si no hay pendientes */
   next: Recurring | null
   busyRecurring: string | null
-  onPayRecurring: (r: Recurring) => void
+  onPayRecurring: (r: Recurring, amount: number) => void
   onSkipRecurring: (r: Recurring) => void
   onManageRecurring: () => void
   /** Tarjeta de cierre de mes (si toca mostrarla) */
@@ -40,6 +40,8 @@ type Props = {
 export default function AddTab(p: Props) {
   const dateRef = useRef<HTMLInputElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  // Monto editable de cada pago fijo pendiente (la luz no cuesta lo mismo cada mes)
+  const [amounts, setAmounts] = useState<Record<string, string>>({})
   const today = todayStr(), yesterday = yesterdayStr()
   const isOther = p.expenseDate !== today && p.expenseDate !== yesterday
   const pct = p.monthBudget > 0 ? Math.min(100, p.monthSpent / p.monthBudget * 100) : 0
@@ -140,10 +142,15 @@ export default function AddTab(p: Props) {
                       <span style={{ display: 'block', fontSize: 15, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.description}</span>
                       <span style={{ display: 'block', fontSize: 13, color: 'var(--muted)' }}>{when === today ? 'Toca hoy' : `Tocaba el ${shortDate(when)}`}</span>
                     </span>
-                    <span style={{ fontWeight: 700, fontSize: 15, color: inc ? 'var(--green)' : undefined }}>{inc ? '+' : ''}{fmtMXN(r.amount)}</span>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 1, fontWeight: 700, fontSize: 15, color: inc ? 'var(--green)' : 'var(--text)', borderBottom: '1.5px dashed #C9C0AE', paddingBottom: 1 }}>
+                      <span aria-hidden="true">{inc ? '+$' : '$'}</span>
+                      <input type="text" inputMode="decimal" aria-label={`Monto de ${r.description} este mes`}
+                        value={amounts[r.id] ?? String(r.amount)} onChange={e => setAmounts(a => ({ ...a, [r.id]: e.target.value.replace(/[^\d.]/g, '') }))}
+                        style={{ width: `calc(${Math.max(2, (amounts[r.id] ?? String(r.amount)).length)}ch + 3px)`, border: 'none', background: 'none', padding: 0, font: 'inherit', color: 'inherit', textAlign: 'right', outline: 'none' }} />
+                    </label>
                   </div>
                   <div style={{ display: 'flex', gap: 8, marginTop: 10, paddingLeft: 50 }}>
-                    <button onClick={() => p.onPayRecurring(r)} disabled={busy}
+                    <button onClick={() => p.onPayRecurring(r, Number(amounts[r.id] ?? r.amount))} disabled={busy || !(Number(amounts[r.id] ?? r.amount) > 0)}
                       style={{ height: 36, padding: '0 14px', borderRadius: 9, border: 'none', background: 'var(--text)', color: 'var(--bg)', fontSize: 13, fontWeight: 700, fontFamily: 'var(--font)', display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer', opacity: busy ? 0.6 : 1 }}>
                       <Icon d={ICONS.check} size={15} width={2.4} />{inc ? 'Ya lo recibí' : 'Ya lo pagué'}
                     </button>

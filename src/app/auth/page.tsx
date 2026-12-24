@@ -3,9 +3,14 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
+import { passwordStrength } from '@/lib/password'
+import ErrorBox from '@/components/ErrorBox'
+
+type Mode = 'login' | 'register' | 'forgot'
 
 export default function AuthPage() {
-  const [mode, setMode] = useState<'login' | 'register'>('login')
+  const [mode, setMode] = useState<Mode>('login')
+  const [sent, setSent] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
@@ -16,19 +21,35 @@ export default function AuthPage() {
 
   // /auth?mode=register abre directo el registro (botón "Empezar gratis" de la Bienvenida)
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('mode') === 'register') setMode('register')
+    const m = new URLSearchParams(window.location.search).get('mode')
+    if (m === 'register' || m === 'forgot') setMode(m)
   }, [])
 
-  function switchMode() {
-    const next = mode === 'login' ? 'register' : 'login'
-    setMode(next); setError('')
+  function goMode(next: Mode) {
+    setMode(next); setError(''); setSent(false)
     window.history.replaceState(null, '', next === 'register' ? '/auth?mode=register' : '/auth')
   }
+  const switchMode = () => goMode(mode === 'register' ? 'login' : 'register')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setError('')
+
+    if (mode === 'forgot') {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/reset`,
+      })
+      setLoading(false)
+      if (resetError) {
+        setError(/rate|seconds|too many/i.test(resetError.message)
+          ? 'Ya te enviamos un enlace hace poco. Espera un minuto e intenta de nuevo.'
+          : 'No se pudo enviar el enlace. Intenta de nuevo.')
+        return
+      }
+      setSent(true)
+      return
+    }
 
     if (mode === 'register') {
       const { data, error: signUpError } = await supabase.auth.signUp({ email, password })
@@ -52,7 +73,51 @@ export default function AuthPage() {
   }
 
   const isLogin = mode === 'login'
+  const isForgot = mode === 'forgot'
   const strength = passwordStrength(password)
+
+  if (isForgot) return (
+    <main style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', padding: '40px 24px 32px' }}>
+      <button type="button" onClick={() => goMode('login')} aria-label="Volver a iniciar sesión"
+        style={{ width: 44, height: 44, marginLeft: -10, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 10, color: 'var(--text)', border: 'none', background: 'none', cursor: 'pointer' }}>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+
+      <div style={{ marginTop: 24 }}>
+        <h1 style={{ fontWeight: 800, fontSize: 34, lineHeight: 1.08, letterSpacing: '-1.4px' }}>
+          {sent ? <>Revisa tu<br />correo</> : <>¿Olvidaste tu<br />contraseña?</>}
+        </h1>
+        <p style={{ marginTop: 10, fontSize: 15, lineHeight: 1.45, color: 'var(--muted)' }}>
+          {sent
+            ? <>Si hay una cuenta con <strong style={{ color: 'var(--text)' }}>{email.trim()}</strong>, te llegará un enlace para crear una contraseña nueva. Puede tardar unos minutos; revisa también la carpeta de spam.</>
+            : 'Escribe tu email y te mandamos un enlace para crear una nueva.'}
+        </p>
+      </div>
+
+      {sent ? (
+        <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <button type="button" onClick={() => goMode('login')} className="moki-btn">Volver a iniciar sesión</button>
+          <div style={{ textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>
+            ¿No llegó?&nbsp;<button type="button" onClick={() => setSent(false)} className="moki-link">Enviar de nuevo</button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} style={{ flex: 1, display: 'flex', flexDirection: 'column', marginTop: 32 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={fieldStyle}>
+              <label htmlFor="email" className="moki-label">Email</label>
+              <input id="email" type="email" placeholder="tu@email.com" value={email} autoComplete="email" inputMode="email" autoFocus
+                onChange={e => setEmail(e.target.value)} required className="moki-input" />
+            </div>
+            {error && <ErrorBox text={error} />}
+          </div>
+          <div style={{ marginTop: 'auto', paddingTop: 28 }}>
+            <button type="submit" disabled={loading} className="moki-btn" style={{ width: '100%' }}>{loading ? 'Enviando…' : 'Enviarme el enlace'}</button>
+          </div>
+        </form>
+      )}
+    </main>
+  )
 
   return (
     <main style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', padding: '40px 24px 32px' }}>
@@ -84,7 +149,10 @@ export default function AuthPage() {
               onChange={e => setEmail(e.target.value)} required className="moki-input" />
           </div>
           <div style={fieldStyle}>
-            <label htmlFor="password" className="moki-label">Contraseña</label>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <label htmlFor="password" className="moki-label">Contraseña</label>
+              {isLogin && <button type="button" onClick={() => goMode('forgot')} className="moki-link" style={{ fontSize: 13 }}>¿La olvidaste?</button>}
+            </div>
             <div style={{ position: 'relative' }}>
               <input id="password" type={showPass ? 'text' : 'password'} placeholder="Mínimo 6 caracteres" value={password}
                 autoComplete={isLogin ? 'current-password' : 'new-password'}
@@ -110,12 +178,7 @@ export default function AuthPage() {
             )}
           </div>
 
-          {error && (
-            <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 10, background: 'rgba(200,71,47,0.1)', border: '1px solid rgba(200,71,47,0.25)', color: 'var(--red)', fontSize: 14 }}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" style={{ flexShrink: 0 }}><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16h.01" /></svg>
-              {error}
-            </div>
-          )}
+          {error && <ErrorBox text={error} />}
         </div>
 
         <div style={{ marginTop: 'auto', paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -133,13 +196,3 @@ export default function AuthPage() {
 }
 
 const fieldStyle: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 8 }
-
-function passwordStrength(p: string): { level: number; label: string; color: string } {
-  let score = 0
-  if (p.length >= 8) score++
-  if (/[a-zA-Z]/.test(p) && /\d/.test(p)) score++
-  if (p.length >= 12 || /[^a-zA-Z0-9]/.test(p)) score++
-  if (score <= 1) return { level: 1, label: 'baja', color: 'var(--red)' }
-  if (score === 2) return { level: 2, label: 'media', color: 'var(--text)' }
-  return { level: 3, label: 'alta', color: 'var(--green)' }
-}
