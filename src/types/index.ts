@@ -37,6 +37,37 @@ export type Expense = {
   created_at: string
 }
 
+export type Income = {
+  id: string
+  couple_id: string
+  user_id: string
+  description: string
+  amount: number
+  income_date: string
+  created_at: string
+}
+
+export type Recurring = {
+  id: string
+  couple_id: string
+  user_id: string
+  kind: 'expense' | 'income'
+  description: string
+  amount: number
+  category: string | null
+  day_of_month: number
+  last_done: string | null
+  created_at: string
+}
+
+export type CategoryRule = {
+  id: string
+  user_id: string
+  keyword: string
+  category: string
+  created_at: string
+}
+
 export const CATEGORIES = [
   { name: 'Supermercado', emoji: '🛒', keys: ['mercado','supermercado','walmart','chedraui','soriana','costco','bodega','aurrera','city market','carulla','exito','d1','jumbo'] },
   { name: 'Comida fuera', emoji: '🍽️', keys: ['restaurante','almuerzo','cena','desayuno','comida','pizza','hamburguesa','sushi','tacos','crepes','cafe','panaderia','beer','cerveza','bar','taqueria','mariscos'] },
@@ -52,8 +83,28 @@ export const CATEGORIES = [
   { name: 'Educación', emoji: '📚', keys: ['colegio','universidad','curso','libro','matricula','educacion','clase','taller'] },
 ]
 
-export function classifyExpense(text: string): { name: string; emoji: string } {
-  const t = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+/** minúsculas, sin acentos, sin números ni signos, espacios simples */
+export function normalizeText(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+/** Palabra clave que Moki recuerda para una descripción: «Tacos El Güero» → «tacos el guero» */
+export function ruleKeyword(description: string): string {
+  return normalizeText(description).replace(/\b\d+\b/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+export function categoryEmoji(name: string): string {
+  return CATEGORIES.find(c => c.name === name)?.emoji || '💰'
+}
+
+export function classifyExpense(text: string, rules: CategoryRule[] = []): { name: string; emoji: string; learned?: boolean } {
+  const t = normalizeText(text)
+  // Primero lo que Moki aprendió (la coincidencia más larga gana)
+  const padded = ` ${t} `
+  const rule = [...rules].sort((a, b) => b.keyword.length - a.keyword.length)
+    .find(r => r.keyword && padded.includes(` ${r.keyword} `))
+  if (rule) return { name: rule.category, emoji: categoryEmoji(rule.category), learned: true }
   for (const cat of CATEGORIES) {
     if ((cat.keys as readonly string[]).some(k => t.includes(k))) return { name: cat.name, emoji: cat.emoji }
   }

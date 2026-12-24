@@ -13,11 +13,12 @@ type Props = {
   monthExpenses: Expense[]
   getBudget: (cat: string) => number   // límites del mes en curso
   goBudget: () => void
+  monthIncome: number
 }
 
 const compact = (n: number) => n >= 1000 ? `$${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : fmtMXN(n)
 
-export default function SummaryTab({ month, setMonth, minMonth, all, monthExpenses, getBudget, goBudget }: Props) {
+export default function SummaryTab({ month, setMonth, minMonth, all, monthExpenses, getBudget, goBudget, monthIncome }: Props) {
   const isCurrent = month === currentMonthKey()
   const total = monthExpenses.reduce((s, e) => s + e.amount, 0)
 
@@ -60,6 +61,18 @@ export default function SummaryTab({ month, setMonth, minMonth, all, monthExpens
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 6, fontSize: 13, color: '#3E4F46' }}>
                 <Icon d={diffPct < 0 ? ICONS.arrowDown : ICONS.arrowUp} size={15} width={2.2} />
                 {Math.abs(diffPct)}% {diffPct < 0 ? 'menos' : 'más'} que {prevName}{isCurrent ? ' a esta fecha' : ''}
+              </div>
+            )}
+            {monthIncome > 0 && (
+              <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 13, padding: '5px 10px', borderRadius: 8, background: 'var(--bg)', color: '#3E4F46' }}>
+                  Ingresos <strong style={{ color: 'var(--green)' }}>{fmtMXN(monthIncome)}</strong>
+                </span>
+                <span style={{ fontSize: 13, padding: '5px 10px', borderRadius: 8, background: 'var(--bg)', color: '#3E4F46' }}>
+                  {monthIncome >= total
+                    ? <>Ahorro <strong style={{ color: 'var(--text)' }}>{fmtMXN(monthIncome - total)}</strong> · {Math.round((monthIncome - total) / monthIncome * 100)}%</>
+                    : <>Salió <strong style={{ color: 'var(--red)' }}>{fmtMXN(total - monthIncome)}</strong> más de lo que entró</>}
+                </span>
               </div>
             )}
             <div role="img" aria-label={`Gasto por semana: ${weeks.map((w, i) => `semana ${i + 1} ${fmtMXN(w)}`).join(', ')}`}

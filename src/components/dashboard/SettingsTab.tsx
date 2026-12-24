@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Icon, ICONS } from '@/components/icons'
+import type { CategoryRule } from '@/types'
 
 type Props = {
   name: string
@@ -11,6 +12,10 @@ type Props = {
   onJoin: () => void
   joinMsg: string
   onSignOut: () => void
+  recurringCount: number
+  onManageRecurring: () => void
+  rules: CategoryRule[]
+  onDeleteRule: (r: CategoryRule) => void
 }
 
 export default function SettingsTab(p: Props) {
@@ -34,6 +39,39 @@ export default function SettingsTab(p: Props) {
         <span style={{ fontSize: 12, padding: '4px 10px', borderRadius: 10, background: '#EDE6D8', color: '#3E4F46', flexShrink: 0 }}>
           {p.partnerName ? 'Compartido' : 'Individual'}
         </span>
+      </section>
+
+      <section>
+        <h2 className="moki-section-title" style={{ margin: '0 0 8px 2px' }}>Pagos fijos</h2>
+        <button onClick={p.onManageRecurring} className="moki-card moki-row"
+          style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', height: 56, fontSize: 15, fontFamily: 'var(--font)', color: 'var(--text)', textAlign: 'left' }}>
+          <Icon d={ICONS.repeat} size={19} />
+          <span style={{ flex: 1 }}>Renta, suscripciones, sueldo…</span>
+          <span style={{ color: 'var(--muted)', fontSize: 14 }}>{p.recurringCount || 'Agregar'}</span>
+          <span style={{ color: '#A8B0AB' }}><Icon d={ICONS.chevronRight} size={16} /></span>
+        </button>
+      </section>
+
+      <section>
+        <h2 className="moki-section-title" style={{ margin: '0 0 8px 2px' }}>Lo que Moki aprendió</h2>
+        <div className="moki-card" style={{ overflow: 'hidden' }}>
+          {p.rules.length === 0 ? (
+            <p style={{ display: 'flex', gap: 10, padding: 16, fontSize: 14, lineHeight: 1.45, color: '#3E4F46' }}>
+              <span style={{ color: 'var(--sage)', flexShrink: 0, marginTop: 1 }}><Icon d={ICONS.sparkle} size={18} /></span>
+              Cuando cambies la categoría de un gasto, Moki lo recordará para la próxima vez que escribas lo mismo.
+            </p>
+          ) : p.rules.map((r, i) => (
+            <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '4px 4px 4px 16px', minHeight: 52, borderTop: i ? '1px solid #EFE9DC' : 'none' }}>
+              <span style={{ flex: 1, minWidth: 0, fontSize: 15 }}>
+                <strong style={{ fontWeight: 600 }}>«{r.keyword}»</strong>
+                <span style={{ color: 'var(--muted)' }}> → {r.category}</span>
+              </span>
+              <button onClick={() => p.onDeleteRule(r)} aria-label={`Olvidar «${r.keyword}»`} className="moki-icon-btn" style={{ color: 'var(--muted)' }}>
+                <Icon d={ICONS.close} size={17} />
+              </button>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section>
